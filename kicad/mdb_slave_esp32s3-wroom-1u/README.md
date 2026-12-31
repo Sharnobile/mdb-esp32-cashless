@@ -18,7 +18,7 @@ Base reference: [lucienkerl/mdb-esp32-cashless](https://github.com/lucienkerl/md
 - PCB layout: routed, 4-layer board, 149.8 × 38.5 mm — schematic and PCB are in sync (all
   references renumbered and re-synced in rev1.4, including the previously-orphaned 1-Wire
   pull-up R4)
-- Revision: **1.4.2** (power input redesigned for the full MDB voltage range: U8, L1, C6, C8, C9, C20, C21, D6, D7, F2, R23, R24; C19 removed). Passes the KiCad checks, **not yet built or tested on hardware**
+- Revision: **1.4.2** (power input redesigned for the full MDB voltage range: U8, L1, C6, C8, C9, C20, C21, D6, D7, F2, R23, R24; C19 removed; relay transistors Q2/Q3 changed to SS8050; VBUS bleed resistor R30 added). Passes the KiCad checks, **not yet built or tested on hardware**
 - Rev 1.4.1 boards (U8 = AP63201, 32 V maximum; C6 rated 10 V) must not be connected to a 34 V MDB supply
 - Gerbers in `gerber_to_order/` (JLCPCB, PCBWay) reflect the current board
 - Orderable as a [PCBWay shared project](https://www.pcbway.com/project/shareproject/MDB_Slave_ESP32_S3_WROOM_1U_4_layer_cashless_telemetry_board_for_vending_mac_cb2e3ef8.html)
@@ -48,13 +48,13 @@ ESP32-S3-WROOM-1U-N16R2, with EN/BOOT reset circuit (buttons B1/B2, pull-ups R1/
 - Switching loop (U8–L1–output) kept as compact as possible — primary EMI concern
 
 **USB-C — USBC1**
-USB 2.0 receptacle for programming/debug, with D6 Schottky diode (60 V, it blocks the MDB voltage) against VBUS backfeed and R21/R22 CC pull-downs.
+USB 2.0 receptacle for programming/debug, with D6 Schottky diode (60 V, it blocks the MDB voltage) against VBUS backfeed and R21/R22 CC pull-downs. R30 (4.7 kΩ) bleeds off D6's reverse leakage while USB is unplugged; without it VBUS and C10 (10 V) could drift up towards the MDB voltage.
 
 **MDB interface — H1**
 2×3 connector. Galvanically isolated via U5/U6 (TLP785 optocouplers, DIP-4) on TX (GPIO4) and RX (GPIO5), with D2/D3 and associated pull-up/series resistors. F1 is the PTC resettable fuse on the incoming MDB-side supply.
 
 **Relay outputs — P8, P9** *(added rev1.3)*
-Two 15A-class SPDT relays (K2, K3 — SRD-03VDC-SL-C, 3V coil on the +3V3 rail), each output exposed as a 3-pin COM/NO/NC screw terminal. Each coil is driven low-side by an MMBT3904 transistor (Q2/Q3) with a 1N4148WS flyback diode (D4/D5), itself switched through a TLP785 optocoupler (U3/U4, SMD-4) for GPIO isolation:
+Two 15A-class SPDT relays (K2, K3 — SRD-03VDC-SL-C, 3V coil on the +3V3 rail), each output exposed as a 3-pin COM/NO/NC screw terminal. Each coil is driven low-side by an SS8050 transistor (Q2/Q3, gain 200–350 at 100 mA; the MMBT3904 of rev 1.4.1 is only guaranteed for about 70 mA with this base drive, the coil needs about 120 mA) with a 1N4148WS flyback diode (D3/D5), itself switched through a TLP785 optocoupler (U3/U4, SMD-4) for GPIO isolation:
 - P8: Relay #1 — K2 / Q2 / U3, driven from GPIO1
 - P9: Relay #2 — K3 / Q3 / U4, driven from GPIO2
 

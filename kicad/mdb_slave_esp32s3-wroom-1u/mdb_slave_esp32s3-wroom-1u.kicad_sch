@@ -7276,6 +7276,42 @@
 		(at 106.68 60.96)
 		(uuid "e9f443df-89a8-41ed-85b5-51e9d3a21b2a")
 	)
+	(junction
+		(at 350.52 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f2b46ed5-f7dd-4cea-a5cd-cdf131cd6833")
+	)
+	(wire
+		(pts
+			(xy 350.52 52.07) (xy 350.52 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d67a5225-b8f6-4528-9a81-d8527334b65c")
+	)
+	(wire
+		(pts
+			(xy 350.52 64.77) (xy 350.52 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b75b5629-1acd-473f-ae9c-7a04272ecfca")
+	)
+	(wire
+		(pts
+			(xy 346.71 67.31) (xy 350.52 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e423b25-71ef-4632-b03a-2b9a272953b2")
+	)
 	(wire
 		(pts
 			(xy 173.99 223.52) (xy 173.99 215.9)
@@ -12711,7 +12747,7 @@
 				)
 			)
 		)
-		(property "Value" "MMBT3904"
+		(property "Value" "SS8050"
 			(at 346.71 206.248 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12734,7 +12770,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+		(property "Datasheet" "https://www.jscj-elec.com/gallery//file/SS8050%20SOT-23V2.pdf"
 			(at 350.52 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -12746,7 +12782,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
+		(property "Description" "1.5A Ic, 25V Vce, NPN Transistor, hFE 200-350 at 100mA, SOT-23"
 			(at 350.52 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -12757,7 +12793,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "MMBT3904"
+		(property "MFR.Part #" "SS8050(RANGE:200-350)"
 			(at 350.52 200.66 90)
 			(hide yes)
 			(show_name no)
@@ -12768,7 +12804,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C916374"
+		(property "LCSC" "C2150"
 			(at 350.52 200.66 90)
 			(hide yes)
 			(show_name no)
@@ -16270,7 +16306,7 @@
 				)
 			)
 		)
-		(property "Value" "MMBT3904"
+		(property "Value" "SS8050"
 			(at 191.77 257.048 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16293,7 +16329,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+		(property "Datasheet" "https://www.jscj-elec.com/gallery//file/SS8050%20SOT-23V2.pdf"
 			(at 195.58 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -16305,7 +16341,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
+		(property "Description" "1.5A Ic, 25V Vce, NPN Transistor, hFE 200-350 at 100mA, SOT-23"
 			(at 195.58 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -16316,7 +16352,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "MMBT3904"
+		(property "MFR.Part #" "SS8050(RANGE:200-350)"
 			(at 195.58 251.46 90)
 			(hide yes)
 			(show_name no)
@@ -16327,7 +16363,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C916374"
+		(property "LCSC" "C2150"
 			(at 195.58 251.46 90)
 			(hide yes)
 			(show_name no)
@@ -20023,7 +20059,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL31B225KCHSNNE"
+		(property "MFR.Part #" "CC1206KKX7R0BB225"
 			(at 212.09 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -20034,7 +20070,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C170101"
+		(property "LCSC" "C577211"
 			(at 203.454 60.198 0)
 			(hide yes)
 			(show_name no)
@@ -21097,6 +21133,107 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 350.52 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f7b79f8b-df05-491a-b936-ae3f202c7b8f")
+		(property "Reference" "R30"
+			(at 352.552 60.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7KΩ"
+			(at 350.52 60.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 348.742 60.96 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 350.52 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 350.52 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 350.52 60.96 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "0603WAF4701T5E"
+			(at 350.52 60.96 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a117453f-0bae-4104-a679-6c1ebfcb0397")
+		)
+		(pin "1"
+			(uuid "26aea0d2-d75c-4ccc-859a-c18670e867b3")
+		)
+		(instances
+			(project "mdb_slave_esp32s3-wroom-1u"
+				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 241.3 137.16 270)
 		(unit 1)
 		(body_style 1)
@@ -21537,7 +21674,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL31A476MPHNNNE"
+		(property "MFR.Part #" "GRM31CR61A476ME15L"
 			(at 283.21 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -21548,7 +21685,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C96123"
+		(property "LCSC" "C94034"
 			(at 283.21 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -22489,7 +22626,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL31A476MPHNNNE"
+		(property "MFR.Part #" "GRM31CR61A476ME15L"
 			(at 290.83 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -22500,7 +22637,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C96123"
+		(property "LCSC" "C94034"
 			(at 290.83 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -26311,7 +26448,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL31B225KCHSNNE"
+		(property "MFR.Part #" "CC1206KKX7R0BB225"
 			(at 204.47 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -26322,7 +26459,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C170101"
+		(property "LCSC" "C577211"
 			(at 195.834 60.198 0)
 			(hide yes)
 			(show_name no)
