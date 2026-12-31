@@ -6691,7 +6691,7 @@
 		)
 		(uuid "4e25a758-bb92-4d0b-bdf0-116605d9816b")
 	)
-	(text "Rev. 1.4.2"
+	(text "Rev. 1.5"
 		(exclude_from_sim no)
 		(at 311.404 248.412 0)
 		(effects

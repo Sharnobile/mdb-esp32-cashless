@@ -34059,7 +34059,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "REV 1.4.2"
+	(gr_text "REV 1.5"
 		(at 69.5 126.25 180)
 		(layer "B.SilkS")
 		(uuid "7eb523f6-a772-419e-9e45-b55b33adc271")

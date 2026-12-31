@@ -32,7 +32,7 @@ The pin numbers are printed next to the header on the bottom silkscreen.
 
 - **Supply**: VBAT is the mainboard's 3V3 rail through R1 (0 Ω, 1206), exactly like the
   SIM7080G board. SIM7080G accepts 2.7–4.8 V and only does LTE-M / NB-IoT (no 2G bursts),
-  so the buck converter on the mainboard (2.5 A from rev 1.4.2) has enough headroom. C1 (220 µF low-ESR tantalum),
+  so the buck converter on the mainboard (2.5 A from rev 1.5) has enough headroom. C1 (220 µF low-ESR tantalum),
   C2 (100 µF), C3 (22 µF) and C4–C6 (100 nF / 33 pF / 10 pF) sit next to the VBAT pins and
   carry the TX bursts. Remove R1 and bridge it with an ammeter to measure the modem current.
   A local buck regulator from the MDB supply was considered and dropped: it does not fit next
