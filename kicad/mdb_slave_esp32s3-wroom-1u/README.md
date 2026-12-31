@@ -18,7 +18,8 @@ Base reference: [lucienkerl/mdb-esp32-cashless](https://github.com/lucienkerl/md
 - PCB layout: routed, 4-layer board, 149.8 × 38.5 mm — schematic and PCB are in sync (all
   references renumbered and re-synced in rev1.4, including the previously-orphaned 1-Wire
   pull-up R4)
-- Revision: **1.4.1** (R26/R28 changed from 10KΩ to 1KΩ)
+- Revision: **1.4.2** (power input redesigned for the full MDB voltage range: U8, L1, C6, C8, C9, C20, C21, D6, D7, F2, R23, R24; C19 removed). Passes the KiCad checks, **not yet built or tested on hardware**
+- Rev 1.4.1 boards (U8 = AP63201, 32 V maximum; C6 rated 10 V) must not be connected to a 34 V MDB supply
 - Gerbers in `gerber_to_order/` (JLCPCB, PCBWay) reflect the current board
 - Orderable as a [PCBWay shared project](https://www.pcbway.com/project/shareproject/MDB_Slave_ESP32_S3_WROOM_1U_4_layer_cashless_telemetry_board_for_vending_mac_cb2e3ef8.html)
 
@@ -39,13 +40,15 @@ Key design decisions:
 ESP32-S3-WROOM-1U-N16R2, with EN/BOOT reset circuit (buttons B1/B2, pull-ups R1/R2/R10, decoupling C1–C3). Onboard WS2812B-compatible RGB status LED (LED1, driven by GPIO21).
 
 **Power**
-- F2: PTC resettable fuse on the incoming MDB-side supply
-- U8: AP63201WU-7 buck converter, input 3.8V–32V, output 3.3V — **adjustable-output part** (rev1.4, replaces the fixed-output AP63203QWU-7), set by an external feedback divider: R23 (196kΩ, top) / R24 (62kΩ, bottom), with C19 (100pF) as feed-forward capacitor across R23
-- C6 (10µF input), C7 (100nF bootstrap), C8/C9 (2×22µF output), L1 (3.3µH inductor)
+- Supply range: designed for the MDB supply, 20 V minimum, 34 V nominal, 42.5 V maximum, 45 V exceptional peak. The net is called `+5V` in the schematic for historical reasons: it carries the MDB voltage (test pad H6, marked VIN)
+- F2: 60 V PTC resettable fuse (1812L050/60MR, 0.5 A hold) on the incoming MDB-side supply
+- D7: SMAJ45A TVS diode after F2, for short transients (it does not protect against a sustained overvoltage)
+- U8: LMR51625XFDDCR synchronous buck converter (4.3–60 V input, 2.5 A, 400 kHz), output 3.3 V set by R23 (31.6 kΩ, top) / R24 (10 kΩ, bottom). Same pinout and footprint as the AP63201WU-7 of rev 1.4.1, which is limited to 32 V. LMR51625XDDCR (PFM at light load) is a drop-in alternative; the 1.1 MHz "Y" versions are not suitable above about 40 V (minimum on-time)
+- C6/C20 (2×2.2 µF 100 V) and C21 (100 nF 100 V) input, C7 (100 nF bootstrap), C8/C9 (2×47 µF 10 V) output, L1 (10 µH, 3.5 A saturation, FXL0530)
 - Switching loop (U8–L1–output) kept as compact as possible — primary EMI concern
 
 **USB-C — USBC1**
-USB 2.0 receptacle for programming/debug, with D6 Schottky diode against VBUS backfeed and R21/R22 CC pull-downs.
+USB 2.0 receptacle for programming/debug, with D6 Schottky diode (60 V, it blocks the MDB voltage) against VBUS backfeed and R21/R22 CC pull-downs.
 
 **MDB interface — H1**
 2×3 connector. Galvanically isolated via U5/U6 (TLP785 optocouplers, DIP-4) on TX (GPIO4) and RX (GPIO5), with D2/D3 and associated pull-up/series resistors. F1 is the PTC resettable fuse on the incoming MDB-side supply.
@@ -100,7 +103,7 @@ JST XH 1×4 connector with pull-ups, SCL on GPIO11, SDA on GPIO10.
 mdb_slave_esp32s3-wroom-1u/
 ├── mdb_slave_esp32s3-wroom-1u.kicad_pro   KiCad project
 ├── mdb_slave_esp32s3-wroom-1u.kicad_sch   Schematic
-├── mdb_slave_esp32s3-wroom-1u.kicad_pcb   PCB layout (routed, rev 1.4.1)
+├── mdb_slave_esp32s3-wroom-1u.kicad_pcb   PCB layout (routed, rev 1.4.2)
 ├── LICENSE                                CERN-OHL-S v2
 ├── gerber_to_order/                       Fabrication Gerbers per vendor (JLCPCB, PCBWay) — versioned
 ├── bom/ibom.html                          Interactive BOM (InteractiveHtmlBom export) — versioned

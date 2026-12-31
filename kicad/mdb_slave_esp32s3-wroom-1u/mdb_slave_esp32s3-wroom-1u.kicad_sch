@@ -5,6 +5,172 @@
 	(uuid "70967d1e-cd16-4777-98df-d4c4654a5662")
 	(paper "A3")
 	(lib_symbols
+		(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_01x04_Pin"
 			(pin_names
 				(offset 1.016)
@@ -6821,12 +6987,6 @@
 		(uuid "5333b98b-433b-4e9c-abc1-1f93e4338bdd")
 	)
 	(junction
-		(at 271.78 54.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "53867f12-1a52-4778-9922-35038310a28e")
-	)
-	(junction
 		(at 383.54 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7005,12 +7165,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cea7dbe1-6431-48a0-96a3-ed7bc2978ada")
-	)
-	(junction
-		(at 271.78 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e0e71ad3-8eaf-40d0-9adb-ad9199393b1d")
 	)
 	(junction
 		(at 109.22 238.76)
@@ -7381,16 +7535,6 @@
 			(type default)
 		)
 		(uuid "18b6c3ea-3b59-4887-9ea0-8b72f231338e")
-	)
-	(wire
-		(pts
-			(xy 271.78 66.04) (xy 271.78 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19c87f04-6e86-47fe-9644-2c66f59d198a")
 	)
 	(wire
 		(pts
@@ -8061,16 +8205,6 @@
 			(type default)
 		)
 		(uuid "420af54e-e9e9-4b70-9f52-61b7c93461e0")
-	)
-	(wire
-		(pts
-			(xy 271.78 58.42) (xy 271.78 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "431f0e34-0c5e-483c-8a71-dac452792c7a")
 	)
 	(wire
 		(pts
@@ -13208,7 +13342,7 @@
 				)
 			)
 		)
-		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+		(property "Description" "Resettable fuse, 60V, 0.5A hold, 1A trip"
 			(at 69.85 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -13219,7 +13353,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7542972"
+		(property "LCSC" "C87383"
 			(at 69.85 215.9 90)
 			(hide yes)
 			(show_name no)
@@ -13230,7 +13364,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "1812L110/33GR"
+		(property "MFR.Part #" "1812L050/60MR"
 			(at 69.85 215.9 90)
 			(hide yes)
 			(show_name no)
@@ -16243,7 +16377,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT760-7"
+		(property "Value" "PMEG6010CEJ"
 			(at 332.232 47.498 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16253,7 +16387,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
+		(property "Footprint" "Diode_SMD:D_SOD-323F"
 			(at 331.47 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -16275,7 +16409,7 @@
 				)
 			)
 		)
-		(property "Description" "Schottky diode"
+		(property "Description" "Schottky diode, 60V 1A"
 			(at 331.47 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -16286,7 +16420,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C27636120"
+		(property "LCSC" "C406049"
 			(at 331.47 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -16297,7 +16431,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "BAT760-7"
+		(property "MFR.Part #" "PMEG6010CEJ,115"
 			(at 331.47 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -17044,7 +17178,7 @@
 				)
 			)
 		)
-		(property "Value" "62KΩ"
+		(property "Value" "10KΩ"
 			(at 278.13 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17087,7 +17221,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0603WAF6202T5E"
+		(property "MFR.Part #" "0603WAF1002T5E"
 			(at 278.13 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -17098,7 +17232,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23221"
+		(property "LCSC" "C25804"
 			(at 278.13 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -18040,107 +18174,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 271.78 62.23 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8a1a9191-4d4e-485c-8c3d-a9d9f64acd91")
-		(property "Reference" "C19"
-			(at 268.478 62.23 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100pF"
-			(at 266.7 62.23 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 272.7452 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 271.78 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 271.78 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MFR.Part #" "CL10C101JB8NNNC"
-			(at 271.78 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C14858"
-			(at 271.78 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c9a6f5f6-f6df-4bb8-a1e9-a06206dea758")
-		)
-		(pin "2"
-			(uuid "3a4b1c11-7d37-4b82-bce3-dd4e49732f10")
-		)
-		(instances
-			(project "mdb_slave_esp32s3-wroom-1u"
-				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
-					(reference "C19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Diode:1N4148WS")
 		(at 173.99 227.33 270)
 		(unit 1)
@@ -18830,7 +18863,7 @@
 				)
 			)
 		)
-		(property "Value" "AP63201WU-7"
+		(property "Value" "LMR51625XFDDCR"
 			(at 236.22 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18851,7 +18884,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://eu.mouser.com/datasheet/3/175/1/AP63200-AP63201-AP63203-AP63205.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51625.pdf"
 			(at 236.22 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -18862,7 +18895,7 @@
 				)
 			)
 		)
-		(property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 3.3V output voltage, TSOT-23-6"
+		(property "Description" "4.3V to 60V, 2.5A, 400kHz synchronous buck converter, adjustable output (VREF 0.8V), SOT-23-6"
 			(at 236.22 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -18873,7 +18906,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "AP63201WU-7"
+		(property "MFR.Part #" "LMR51625XFDDCR"
 			(at 236.22 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -18884,7 +18917,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2071044"
+		(property "LCSC" "C45262767"
 			(at 236.22 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -19936,7 +19969,7 @@
 		(dnp no)
 		(uuid "a5bde8db-1379-4019-b3d9-c14467c54ee2")
 		(property "Reference" "C6"
-			(at 214.122 65.532 90)
+			(at 214.122 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19946,8 +19979,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
-			(at 216.662 65.532 90)
+		(property "Value" "2.2uF 100V"
+			(at 216.662 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19957,7 +19990,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 213.0552 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -19979,7 +20012,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "100V X7R 1206"
 			(at 212.09 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -19990,7 +20023,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL10A106KP8NNNC"
+		(property "MFR.Part #" "CL31B225KCHSNNE"
 			(at 212.09 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -20001,7 +20034,7 @@
 				)
 			)
 		)
-		(property "LCSC" " C19702"
+		(property "LCSC" "C170101"
 			(at 203.454 60.198 0)
 			(hide yes)
 			(show_name no)
@@ -20881,7 +20914,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3uH"
+		(property "Value" "10uH"
 			(at 266.7 52.07 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20891,7 +20924,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FXL0530"
 			(at 266.7 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -20913,7 +20946,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Molded power inductor, 10uH, 3.2A rated, 3.5A saturation"
 			(at 266.7 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -20924,7 +20957,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C75929"
+		(property "LCSC" "C177248"
 			(at 266.7 54.61 90)
 			(hide yes)
 			(show_name no)
@@ -20935,7 +20968,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "SDFL1608S6R8KTF"
+		(property "MFR.Part #" "FXL0530-100-M"
 			(at 266.7 54.61 90)
 			(hide yes)
 			(show_name no)
@@ -21461,7 +21494,7 @@
 				)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "47uF 10V"
 			(at 287.274 64.262 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21471,7 +21504,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 282.2448 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -21493,7 +21526,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10V X5R 1206"
 			(at 283.21 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -21504,7 +21537,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL10A226MQ8NRNC"
+		(property "MFR.Part #" "CL31A476MPHNNNE"
 			(at 283.21 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -21515,7 +21548,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C59461"
+		(property "LCSC" "C96123"
 			(at 283.21 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -22413,7 +22446,7 @@
 				)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "47uF 10V"
 			(at 295.402 64.262 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22423,7 +22456,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 289.8648 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -22445,7 +22478,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "10V X5R 1206"
 			(at 290.83 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -22456,7 +22489,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "CL10A226MQ8NRNC"
+		(property "MFR.Part #" "CL31A476MPHNNNE"
 			(at 290.83 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -22467,7 +22500,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C59461"
+		(property "LCSC" "C96123"
 			(at 290.83 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -23432,7 +23465,7 @@
 				)
 			)
 		)
-		(property "Value" "196KΩ"
+		(property "Value" "31.6KΩ"
 			(at 278.13 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23475,7 +23508,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0603WAF1963T5E"
+		(property "MFR.Part #" "0603WAF3162T5E"
 			(at 278.13 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -23486,7 +23519,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22930"
+		(property "LCSC" "C25967"
 			(at 278.13 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -26211,6 +26244,490 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 204.47 59.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "62b83a11-b0bd-4163-807f-efea026ddd2a")
+		(property "Reference" "C20"
+			(at 206.502 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2uF 100V"
+			(at 209.042 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 205.435 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100V X7R 1206"
+			(at 204.47 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "CL31B225KCHSNNE"
+			(at 204.47 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C170101"
+			(at 195.834 60.198 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "060087eb-3f44-41d6-9902-0b262c733a2a")
+		)
+		(pin "2"
+			(uuid "4f7f53d9-5f41-491d-992f-09dd382cb420")
+		)
+		(instances
+			(project "mdb_slave_esp32s3-wroom-1u"
+				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
+					(reference "C20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 196.85 59.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "04dbb92f-d5a2-46d1-802a-239a0b2918c3")
+		(property "Reference" "C21"
+			(at 198.882 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF 100V"
+			(at 201.422 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 197.815 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 196.85 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100V X7R 0603"
+			(at 196.85 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "CL10B104KC8NNNC"
+			(at 196.85 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15725"
+			(at 188.214 60.198 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c797df83-b459-40b0-9d0a-bfc62e5af7f5")
+		)
+		(pin "2"
+			(uuid "5b17c1ad-9b06-47ee-8368-f7f60aafb326")
+		)
+		(instances
+			(project "mdb_slave_esp32s3-wroom-1u"
+				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
+					(reference "C21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 62.23 223.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "31db9835-f6ef-4f19-973c-28886b02cc7b")
+		(property "Reference" "#PWR067"
+			(at 62.23 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 62.23 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 62.23 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d674bb74-298e-4896-ba74-9b2ac4c0614f")
+		)
+		(instances
+			(project "mdb_slave_esp32s3-wroom-1u"
+				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
+					(reference "#PWR067")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 62.23 219.71 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "81aa3e24-560b-4ac3-a6d3-bb2528ef9518")
+		(property "Reference" "D7"
+			(at 65.4 219.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SMAJ45A"
+			(at 65.4 221.6 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 63.1952 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "TVS diode, unidirectional, 45V standoff"
+			(at 62.23 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR.Part #" "SMAJ45A"
+			(at 62.23 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C698937"
+			(at 53.594 220.218 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51f56159-641c-4ba2-8c74-82567777509b")
+		)
+		(pin "2"
+			(uuid "e39b4c35-7d15-4e8e-a851-ddc5c845ae05")
+		)
+		(instances
+			(project "mdb_slave_esp32s3-wroom-1u"
+				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 204.47 54.61) (xy 212.09 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce89112e-81a2-4da7-8b51-6d8c846cf48c")
+	)
+	(wire
+		(pts
+			(xy 196.85 54.61) (xy 204.47 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0da18afd-b3e2-4218-b831-d0fe8dbc79c9")
+	)
+	(wire
+		(pts
+			(xy 204.47 54.61) (xy 204.47 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4bdc108-7bc3-4516-9f53-b1818ffd4655")
+	)
+	(wire
+		(pts
+			(xy 196.85 54.61) (xy 196.85 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b74c2ab4-9544-4ccb-9070-a724a728abda")
+	)
+	(wire
+		(pts
+			(xy 196.85 63.5) (xy 196.85 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a82f3ab-8622-424f-b89e-53995dbef548")
+	)
+	(wire
+		(pts
+			(xy 204.47 63.5) (xy 204.47 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82cb9b77-e3ff-4bf6-9885-a84735506f6d")
+	)
+	(wire
+		(pts
+			(xy 196.85 64.77) (xy 204.47 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "328e0c06-f0e7-45a0-8485-5cf92df530b6")
+	)
+	(wire
+		(pts
+			(xy 204.47 64.77) (xy 212.09 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbaf9a22-75a4-45b3-b5ad-0f136910c682")
+	)
+	(junction
+		(at 204.47 54.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "80f81493-e302-4ea5-9a45-777fbb37dae7")
+	)
+	(junction
+		(at 204.47 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cb26bf6f-c174-447b-ad4b-9db6698ac5ff")
+	)
+	(junction
+		(at 212.09 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5dc395a6-4b1b-419c-a51f-a6a71ff96fa8")
 	)
 	(sheet_instances
 		(path "/"

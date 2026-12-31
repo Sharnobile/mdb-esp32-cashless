@@ -290,7 +290,7 @@ The custom PCB connects directly to the vending machine's MDB bus via the standa
 
 - **MCU:** ESP32-S3-WROOM-1U-N16R2 (dual-core, WiFi + BLE 5, 16 MB flash, 2 MB PSRAM) with **external u.FL antenna** — reliable WiFi inside metal cabinets
 - **MDB interface:** UART 9600 baud, 9-bit mode, optocoupler isolated
-- **Power:** drawn from the vending-machine bus — adjustable buck converter, 3.8–32 V input, PTC-protected
+- **Power:** drawn from the vending-machine bus — buck converter for the full MDB range (20–42.5 V, 45 V peak) from rev 1.4.2, PTC-protected. ⚠️ Rev 1.4.1 must not be connected to a 34 V supply
 - **Outputs:** two optocoupler-isolated **15 A SPDT relays** (COM/NO/NC screw terminals)
 - **Inputs & sensors:** three digital inputs, two 1-Wire buses, I2C (JST XH), NTC thermistor input
 - **Feedback:** RGB status LED and buzzer
@@ -305,7 +305,7 @@ All boards run the **same firmware** ([`mdb-slave-esp32s3/`](mdb-slave-esp32s3/)
 
 | Board | KiCad sources | Highlights |
 |---|---|---|
-| **MDB ESP32-S3-WROOM-1U** | [`kicad/mdb_slave_esp32s3-wroom-1u/`](kicad/mdb_slave_esp32s3-wroom-1u/) | 4-layer board (rev 1.4.1), 149.8 × 38.5 mm, WROOM-1U module with external antenna, WiFi. Relays, inputs, 1-Wire, I2C, NTC, buzzer. Fabrication gerbers and [interactive BOM](kicad/mdb_slave_esp32s3-wroom-1u/bom/ibom.html) included. |
+| **MDB ESP32-S3-WROOM-1U** | [`kicad/mdb_slave_esp32s3-wroom-1u/`](kicad/mdb_slave_esp32s3-wroom-1u/) | 4-layer board (rev 1.4.2), 149.8 × 38.5 mm, WROOM-1U module with external antenna, WiFi. Relays, inputs, 1-Wire, I2C, NTC, buzzer. Fabrication gerbers and [interactive BOM](kicad/mdb_slave_esp32s3-wroom-1u/bom/ibom.html) included. |
 | **MDB ESP32-S3** | [`kicad/mdb-slave-esp32s3/`](kicad/mdb-slave-esp32s3/) | Compact ESP32-S3 board, WiFi, MDB + DEX + pulse I/O, 2×11 extension header (J4) for add-on modules |
 | **MDB ESP32-S3 + SIM7080G** | [`kicad/mdb-slave-esp32s3-sim7080g/`](kicad/mdb-slave-esp32s3-sim7080g/) | Adds an onboard SIM7080G modem (GPS / LTE-M / NB-IoT) — see its README for pin mapping and firmware status |
 
