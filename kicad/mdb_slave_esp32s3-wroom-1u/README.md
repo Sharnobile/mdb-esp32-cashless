@@ -18,7 +18,7 @@ Base reference: [lucienkerl/mdb-esp32-cashless](https://github.com/lucienkerl/md
 - PCB layout: routed, 4-layer board, 149.8 × 38.5 mm — schematic and PCB are in sync (all
   references renumbered and re-synced in rev1.4, including the previously-orphaned 1-Wire
   pull-up R4)
-- Revision: **1.4.2** (power input redesigned for the full MDB voltage range: U8, L1, C6, C8, C9, C20, C21, D6, D7, F2, R23, R24; C19 removed; relay transistors Q2/Q3 changed to SS8050; VBUS bleed resistor R30 added). Passes the KiCad checks, **not yet built or tested on hardware**
+- Revision: **1.4.2** (power input redesigned for the full MDB voltage range: U8, L1, C6, C8, C9, C20, C21, D6, D7, F2, R23, R24; C19 removed; relay transistors Q2/Q3 changed to SS8050; VBUS bleed resistor R30 added; relays now off while the ESP32 boots: R26–R29 rewired, GPIO38 strap). Passes the KiCad checks, **not yet built or tested on hardware**
 - Rev 1.4.1 boards (U8 = AP63201, 32 V maximum; C6 rated 10 V) must not be connected to a 34 V MDB supply
 - Gerbers in `gerber_to_order/` (JLCPCB, PCBWay) reflect the current board
 - Orderable as a [PCBWay shared project](https://www.pcbway.com/project/shareproject/MDB_Slave_ESP32_S3_WROOM_1U_4_layer_cashless_telemetry_board_for_vending_mac_cb2e3ef8.html)
@@ -58,7 +58,9 @@ Two 15A-class SPDT relays (K2, K3 — SRD-03VDC-SL-C, 3V coil on the +3V3 rail),
 - P8: Relay #1 — K2 / Q2 / U3, driven from GPIO1
 - P9: Relay #2 — K3 / Q3 / U4, driven from GPIO2
 
-⚠️ Note (intentional design choice): with the current TLP785 pull-up/pull-down arrangement, drive logic is inverted (GPIO low, or floating at boot, = relay energized; GPIO high = relay de-energized). This matches this board's firmware. If you reuse this design, or adapt a different firmware to it, update the GPIO drive logic accordingly — or flip the pull-up/pull-down if a fail-safe de-energized boot default is required.
+Drive logic (rev 1.4.2 on): GPIO high = relay energized; GPIO low **or floating** (power-up, reset, boot) = relay off. The optocoupler switches 3.3 V to the transistor base through R27/R29 (1 kΩ), R26/R28 (10 kΩ) pull the base side down.
+
+⚠️ Up to rev 1.4.1 the logic was inverted (GPIO low or floating = energized), so those relays pull in briefly at every boot. The firmware tells the two apart at boot by GPIO38, which is tied to GND from rev 1.4.2 on. A 1.4.2 board needs a firmware that knows this strap: an older one keeps both relays energized.
 
 **1-Wire buses — P4, P5, P6**
 Two 1-Wire interfaces plus a spare/parallel header, each with a pull-up resistor:
@@ -82,6 +84,7 @@ JST XH 1×4 connector with pull-ups, SCL on GPIO11, SDA on GPIO10.
 - H2–H5: mounting holes
 - H6–H10: test/probe pads (H8 taps the WS2812B LED1 data-out, H10 the buzzer driver)
 - GPIO3: reserved for firmware-based PCB/board detection
+- GPIO38: tied to GND (rev 1.4.2 on), tells the firmware that the relay drive is active-high; do not use as an output
 
 ## Connectors summary
 

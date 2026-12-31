@@ -6691,7 +6691,7 @@
 		)
 		(uuid "4e25a758-bb92-4d0b-bdf0-116605d9816b")
 	)
-	(text "Rev. 1.4.1"
+	(text "Rev. 1.4.2"
 		(exclude_from_sim no)
 		(at 311.404 248.412 0)
 		(effects
@@ -6859,12 +6859,6 @@
 			(justify left top)
 		)
 		(uuid "f7c5cf73-fa3d-46cb-8549-6ec8986941c0")
-	)
-	(junction
-		(at 175.26 251.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "02e2484a-54db-4d7f-81ea-572e01b3884c")
 	)
 	(junction
 		(at 354.33 52.07)
@@ -7059,12 +7053,6 @@
 		(uuid "87415f40-ce29-49d1-ba52-d0d99a525495")
 	)
 	(junction
-		(at 330.2 200.66)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8db534a3-7c72-4401-a9d9-5cf6acf180a1")
-	)
-	(junction
 		(at 135.89 74.93)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7249,10 +7237,6 @@
 		(uuid "71790829-94ff-47ae-b78b-82a1b26e6217")
 	)
 	(no_connect
-		(at 106.68 66.04)
-		(uuid "878a59fe-96a8-4cee-9794-107ebb4f7a4b")
-	)
-	(no_connect
 		(at 267.97 182.88)
 		(uuid "8ab04830-0692-4ef8-a918-fed9f94d6a13")
 	)
@@ -7281,6 +7265,108 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f2b46ed5-f7dd-4cea-a5cd-cdf131cd6833")
+	)
+	(wire
+		(pts
+			(xy 330.2 190.5) (xy 330.2 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4dca5473-dd55-421a-b119-602ec93a334f")
+	)
+	(wire
+		(pts
+			(xy 327.66 205.74) (xy 332.74 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08221984-c942-4117-b6f6-004af35ccbbc")
+	)
+	(wire
+		(pts
+			(xy 332.74 205.74) (xy 332.74 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09f2d1c9-b40a-44e3-99e5-d66b6abb1d73")
+	)
+	(wire
+		(pts
+			(xy 332.74 200.66) (xy 334.01 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79e3a683-9895-46cb-8fc9-6b9ef335e206")
+	)
+	(junction
+		(at 332.74 205.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6d17e4c0-890b-4a5e-ab43-c85c94ec2e52")
+	)
+	(wire
+		(pts
+			(xy 175.26 241.3) (xy 175.26 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c88d7ea-42c2-4f8a-9ca7-af6387d07b05")
+	)
+	(wire
+		(pts
+			(xy 172.72 256.54) (xy 177.8 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f63e4732-79f5-479c-851d-d3f8f6678e69")
+	)
+	(wire
+		(pts
+			(xy 177.8 256.54) (xy 177.8 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5da3298-4081-4d77-94f3-4505964165af")
+	)
+	(wire
+		(pts
+			(xy 177.8 251.46) (xy 179.07 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59e38b95-b6dc-4c98-b84e-acd5b284b9f5")
+	)
+	(junction
+		(at 177.8 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbebfe73-e1ef-46d1-b0f2-3bb7531680e8")
+	)
+	(wire
+		(pts
+			(xy 106.68 66.04) (xy 111.76 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8c1a6d1-61d3-461c-ba1f-321a99f5b338")
 	)
 	(wire
 		(pts
@@ -8214,16 +8300,6 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 190.5) (xy 330.2 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40d0d0e2-fb9a-422b-97cc-fdb701341c99")
-	)
-	(wire
-		(pts
 			(xy 138.43 127) (xy 143.51 127)
 		)
 		(stroke
@@ -8824,16 +8900,6 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 251.46) (xy 179.07 251.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73c43603-9b6c-4d80-8144-df8bd201a2b6")
-	)
-	(wire
-		(pts
 			(xy 299.72 129.54) (xy 299.72 128.27)
 		)
 		(stroke
@@ -8901,16 +8967,6 @@
 			(type default)
 		)
 		(uuid "785ea6e1-ec19-4a2e-9e99-a6c02f1cf947")
-	)
-	(wire
-		(pts
-			(xy 330.2 200.66) (xy 330.2 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78e9d135-15d5-4ff3-9701-9862bf1a2f8f")
 	)
 	(wire
 		(pts
@@ -9174,16 +9230,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 256.54) (xy 172.72 259.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b82324f-2540-4ba0-8027-e6507d8fb09c")
-	)
-	(wire
-		(pts
 			(xy 87.63 255.27) (xy 85.09 255.27)
 		)
 		(stroke
@@ -9251,16 +9297,6 @@
 			(type default)
 		)
 		(uuid "92d07f28-bee2-44fb-b5d5-15341a2bc96f")
-	)
-	(wire
-		(pts
-			(xy 327.66 205.74) (xy 327.66 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9428270b-ac18-40d6-bd88-3784982a3d5c")
 	)
 	(wire
 		(pts
@@ -9441,16 +9477,6 @@
 			(type default)
 		)
 		(uuid "a2a64ba0-c130-441b-850a-8e0e39f988c0")
-	)
-	(wire
-		(pts
-			(xy 175.26 241.3) (xy 175.26 242.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a2c73230-8630-4555-8a2a-f65bcb612631")
 	)
 	(wire
 		(pts
@@ -9711,16 +9737,6 @@
 			(type default)
 		)
 		(uuid "ba30533d-2dc2-45fe-957c-8ed8b8ff081b")
-	)
-	(wire
-		(pts
-			(xy 175.26 251.46) (xy 175.26 250.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bac9214a-947d-4d41-8eec-672ef6f77353")
 	)
 	(wire
 		(pts
@@ -10591,16 +10607,6 @@
 			(type default)
 		)
 		(uuid "f7829911-7e80-445f-b435-fecc10dd7775")
-	)
-	(wire
-		(pts
-			(xy 330.2 200.66) (xy 334.01 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8b2c361-8ed2-4d8d-8bcc-ebcddc711488")
 	)
 	(wire
 		(pts
@@ -12388,6 +12394,84 @@
 			(project "mdb_slave_esp32s3-wroom-1u"
 				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
 					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 111.76 66.04 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0da7a756-8f8d-45e1-a2b1-cbde3c2fe55b")
+		(property "Reference" "#PWR068"
+			(at 118.11 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 115.57 66.0399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 111.76 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8b3844f2-a80d-439c-8127-75efc41593f3")
+		)
+		(instances
+			(project "mdb_slave_esp32s3-wroom-1u"
+				(path "/70967d1e-cd16-4777-98df-d4c4654a5662"
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -14877,7 +14961,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 327.66 208.28 0)
+		(at 332.74 213.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14887,7 +14971,7 @@
 		(dnp no)
 		(uuid "3682c106-509a-445e-b066-76f9ce10c97a")
 		(property "Reference" "#PWR032"
-			(at 327.66 214.63 0)
+			(at 332.74 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14898,7 +14982,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 327.66 214.122 90)
+			(at 332.74 219.202 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14908,7 +14992,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 327.66 208.28 0)
+			(at 332.74 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14919,7 +15003,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 208.28 0)
+			(at 332.74 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14930,7 +15014,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 208.28 0)
+			(at 332.74 213.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14972,7 +15056,7 @@
 				)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "1KΩ"
 			(at 337.82 200.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15015,7 +15099,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0603WAF1000T5E"
+		(property "MFR.Part #" "RC0603JR-071KL"
 			(at 337.82 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -15026,7 +15110,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22775"
+		(property "LCSC" "C14676"
 			(at 337.82 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -16784,7 +16868,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 195.58 0)
+		(at 332.74 209.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16794,7 +16878,7 @@
 		(dnp no)
 		(uuid "658ce086-73e0-401a-b212-0819e953c028")
 		(property "Reference" "R26"
-			(at 327.66 195.326 90)
+			(at 330.2 209.296 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16803,8 +16887,8 @@
 				)
 			)
 		)
-		(property "Value" "1KΩ"
-			(at 330.2 195.58 90)
+		(property "Value" "10KΩ"
+			(at 332.74 209.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16814,7 +16898,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 328.422 195.58 90)
+			(at 330.962 209.55 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16825,7 +16909,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 195.58 0)
+			(at 332.74 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16836,7 +16920,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 1kΩ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 330.2 195.58 0)
+			(at 332.74 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16846,8 +16930,8 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "RC0603JR-071KL"
-			(at 330.2 195.58 0)
+		(property "MFR.Part #" "0603WAF1002T5E"
+			(at 332.74 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16857,8 +16941,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C14676"
-			(at 330.2 195.58 0)
+		(property "LCSC" "C25804"
+			(at 332.74 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19116,7 +19200,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 172.72 259.08 0)
+		(at 177.8 264.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19126,7 +19210,7 @@
 		(dnp no)
 		(uuid "95bd5256-3b7a-4742-a80f-1cb58c386b98")
 		(property "Reference" "#PWR042"
-			(at 172.72 265.43 0)
+			(at 177.8 270.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19137,7 +19221,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 172.72 264.922 90)
+			(at 177.8 270.002 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19147,7 +19231,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 172.72 259.08 0)
+			(at 177.8 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19158,7 +19242,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 259.08 0)
+			(at 177.8 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19169,7 +19253,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 172.72 259.08 0)
+			(at 177.8 264.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23097,7 +23181,7 @@
 				)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "1KΩ"
 			(at 182.88 251.46 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23140,7 +23224,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0603WAF1000T5E"
+		(property "MFR.Part #" "RC0603JR-071KL"
 			(at 182.88 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -23151,7 +23235,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22775"
+		(property "LCSC" "C14676"
 			(at 182.88 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -25336,7 +25420,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 175.26 246.38 0)
+		(at 177.8 260.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25346,7 +25430,7 @@
 		(dnp no)
 		(uuid "ef89ed8c-1ed5-4510-959a-076ceae23bad")
 		(property "Reference" "R28"
-			(at 172.72 246.126 90)
+			(at 175.26 260.096 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25355,8 +25439,8 @@
 				)
 			)
 		)
-		(property "Value" "1KΩ"
-			(at 175.26 246.38 90)
+		(property "Value" "10KΩ"
+			(at 177.8 260.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25366,7 +25450,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 173.482 246.38 90)
+			(at 176.022 260.35 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25377,7 +25461,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 246.38 0)
+			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25388,7 +25472,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 1kΩ 0603 Chip Resistor - Surface Mount ROHS"
-			(at 175.26 246.38 0)
+			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25398,8 +25482,8 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "RC0603JR-071KL"
-			(at 175.26 246.38 0)
+		(property "MFR.Part #" "0603WAF1002T5E"
+			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25409,8 +25493,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C14676"
-			(at 175.26 246.38 0)
+		(property "LCSC" "C25804"
+			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

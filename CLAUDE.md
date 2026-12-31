@@ -108,6 +108,10 @@ the test ends. `0x33`/`0x34` switch relay 1/2, `0x37` beeps the buzzer; all go t
 (`io-state.ts`) overwrites `embeddeds.io_state`, which the page follows through realtime. 1-Wire scans are serialised
 by `s_onewire_mutex` (the 5-min sensor timer and the test task share the buses). Needs `topic write /+/+/io` in the ACL.
 
+**Relay drive polarity (WROOM-1U)**: active-HIGH from PCB rev 1.4.2 on (relays off while the pins float at boot), active-LOW up to
+rev 1.4.1. `relay_init()` reads it from GPIO38 (tied to GND on 1.4.2+, unconnected before); always go through `relay_level()`/`set_relay()`
+and never drive GPIO38.
+
 **Temperature sensors**: every `/mdb-log` payload carries the latest readings as
 `"temps":{"ntc":41.3,"ow":[{"id":"<ROM id>","b":1,"t":21.5}]}` (cache filled at boot, by the 5-min sensor timer and by
 I/O test scans; `ow` absent on the original board), merged into `embeddeds.mdb_diagnostics.temps` with no webhook change.

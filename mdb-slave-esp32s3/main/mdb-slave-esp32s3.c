@@ -121,6 +121,12 @@
  * instead of relying on whoever flashes it picking the right binary. */
 #define PIN_BOARD_ID            GPIO_NUM_3
 
+/* Relay-drive strap, WROOM-1U only: rev 1.4.2 ties GPIO38 to GND and drives
+ * the relays active-HIGH (off while the pins float at boot). Up to rev 1.4.1
+ * GPIO38 is unconnected (reads HIGH via the internal pull-up) and the drive is
+ * active-LOW. Never drive this pin: it is a dead short to GND on rev 1.4.2. */
+#define PIN_RELAY_DRIVE_ID      GPIO_NUM_38
+
 /* LTE add-on module (SIM7080G) on the WROOM-1U's J2 socket — see
  * kicad/lte-addon-sim7080g. J2 pin 1..4 = GPIO42..39. The module pulls
  * DETECT up to 3V3 (10k); without it the internal pull-down reads LOW. */
@@ -3723,19 +3729,39 @@ static bool detect_lte_addon(void) {
 // drive unconditionally on this board but must never be touched on the
 // original board (no relay hardware there to receive the signal).
 //
-// Drive is active-LOW on the WROOM-1U board (TLP785 opto pull-up/pull-down
-// arrangement, see kicad/mdb_slave_esp32s3-wroom-1u/README.md): GPIO high =
-// relay de-energised, GPIO low = relay energised — confirmed on hardware.
-// The pins float between reset and this call, which energises the relays for
-// that short window; that is a hardware property firmware cannot remove.
-#define RELAY_LEVEL_OFF 1
-#define RELAY_LEVEL_ON  0
+// The drive polarity depends on the PCB revision (see PIN_RELAY_DRIVE_ID):
+//  - up to rev 1.4.1: active-LOW (GPIO high = relay de-energised, confirmed on
+//    hardware). The pins float between reset and relay_init(), which energises
+//    the relays for that short window; firmware cannot remove that.
+//  - rev 1.4.2 on: active-HIGH, a floating pin leaves the relay off.
+static int s_relay_level_on = 0;
+
+static int relay_level(bool on) {
+    return on ? s_relay_level_on : !s_relay_level_on;
+}
+
+static void detect_relay_drive(void) {
+    gpio_config_t cfg = {
+        .pin_bit_mask = (1ULL << PIN_RELAY_DRIVE_ID),
+        .mode         = GPIO_MODE_INPUT,
+        .pull_up_en   = GPIO_PULLUP_ENABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type    = GPIO_INTR_DISABLE,
+    };
+    gpio_config(&cfg);
+    vTaskDelay(1); // one tick: let the internal pull-up settle
+
+    s_relay_level_on = (gpio_get_level(PIN_RELAY_DRIVE_ID) == 0) ? 1 : 0;
+    ESP_LOGI(TAG, "Relay drive: active-%s", s_relay_level_on ? "HIGH (rev 1.4.2+)" : "LOW (up to rev 1.4.1)");
+}
 
 static void relay_init(void) {
+    detect_relay_drive();
+
     // Latch the OFF level before switching the pins to output, so they go
     // straight from floating to OFF without a glitch to ON.
-    gpio_set_level(PIN_RELAY_1, RELAY_LEVEL_OFF);
-    gpio_set_level(PIN_RELAY_2, RELAY_LEVEL_OFF);
+    gpio_set_level(PIN_RELAY_1, relay_level(false));
+    gpio_set_level(PIN_RELAY_2, relay_level(false));
     gpio_config_t relay_cfg = {
         .pin_bit_mask = (1ULL << PIN_RELAY_1) | (1ULL << PIN_RELAY_2),
         .mode         = GPIO_MODE_OUTPUT,
@@ -3744,8 +3770,8 @@ static void relay_init(void) {
         .intr_type    = GPIO_INTR_DISABLE,
     };
     gpio_config(&relay_cfg);
-    gpio_set_level(PIN_RELAY_1, RELAY_LEVEL_OFF);
-    gpio_set_level(PIN_RELAY_2, RELAY_LEVEL_OFF);
+    gpio_set_level(PIN_RELAY_1, relay_level(false));
+    gpio_set_level(PIN_RELAY_2, relay_level(false));
     ESP_LOGI(TAG, "Relay outputs initialised (both OFF)");
 }
 
@@ -3756,7 +3782,7 @@ static volatile bool s_relay_on[2] = { false, false };
 
 static void set_relay(uint8_t relay_num, bool on) {
     gpio_num_t pin = (relay_num == 1) ? PIN_RELAY_1 : PIN_RELAY_2;
-    gpio_set_level(pin, on ? RELAY_LEVEL_ON : RELAY_LEVEL_OFF);
+    gpio_set_level(pin, relay_level(on));
     s_relay_on[relay_num == 1 ? 0 : 1] = on;
     ESP_LOGW(TAG, "Relay %u set to %s", relay_num, on ? "ON" : "OFF");
     debug_log_append(DEBUG_LOG_RELAY, relay_num, on ? 1 : 0, 0);
