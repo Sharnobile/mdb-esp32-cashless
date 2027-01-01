@@ -281,7 +281,7 @@ The custom PCB connects directly to the vending machine's MDB bus via the standa
 </p>
 
 <p align="center">
-  <b>MDB ESP32-S3-WROOM-1U</b> — 4-layer board with external antenna, two 15 A relays, digital inputs, 1-Wire, I2C and NTC sensing
+  <b>MDB ESP32-S3-WROOM-1U</b> — 4-layer board with external antenna, two relays, digital inputs, 1-Wire, I2C and NTC sensing
   <br/>
   <a href="https://www.pcbway.com/project/shareproject/MDB_Slave_ESP32_S3_WROOM_1U_4_layer_cashless_telemetry_board_for_vending_mac_cb2e3ef8.html"><b>Order on PCBWay</b></a> · <a href="kicad/mdb_slave_esp32s3-wroom-1u/">KiCad sources</a> · <a href="kicad/mdb_slave_esp32s3-wroom-1u/bom/ibom.html">Interactive BOM</a> · <a href="kicad/mdb_slave_esp32s3-wroom-1u/gerber_to_order/">Gerbers (JLCPCB / PCBWay)</a>
 </p>
@@ -290,8 +290,8 @@ The custom PCB connects directly to the vending machine's MDB bus via the standa
 
 - **MCU:** ESP32-S3-WROOM-1U-N16R2 (dual-core, WiFi + BLE 5, 16 MB flash, 2 MB PSRAM) with **external u.FL antenna** — reliable WiFi inside metal cabinets
 - **MDB interface:** UART 9600 baud, 9-bit mode, optocoupler isolated
-- **Power:** drawn from the vending-machine bus — adjustable buck converter, 3.8–32 V input, PTC-protected
-- **Outputs:** two optocoupler-isolated **15 A SPDT relays** (COM/NO/NC screw terminals)
+- **Power:** drawn from the vending-machine bus — buck converter for the full MDB range (20–42.5 V, 45 V peak) from rev 1.5, PTC-protected. ⚠️ Rev 1.4.1 must not be connected to a 34 V supply
+- **Outputs:** two **SPDT relays** (NC/COM/NO screw terminals). From rev 1.5 on designed for 230 V AC, NO 10 A / NC 3 A by calculation, not certified or tested yet (read the [mains safety notes](kicad/mdb_slave_esp32s3-wroom-1u/README.md) first); low voltage only, 4–5 A, before
 - **Inputs & sensors:** three digital inputs, two 1-Wire buses, I2C (JST XH), NTC thermistor input
 - **Feedback:** RGB status LED and buzzer
 - **Connectors:** MDB, USB-C (programming & debug), UART debug and JTAG headers; all field connectors on the board edge
@@ -301,11 +301,11 @@ The custom PCB connects directly to the vending machine's MDB bus via the standa
 
 ### Board variants
 
-All boards run the **same firmware** ([`mdb-slave-esp32s3/`](mdb-slave-esp32s3/)): the WROOM-1U board is detected at boot via a GPIO3 pull-down strap, and a cellular modem is detected by probing it.
+All boards run the **same firmware** ([`mdb-slave-esp32s3/`](mdb-slave-esp32s3/)): the WROOM-1U board is detected at boot via a GPIO3 pull-down strap and its PCB revision via straps on GPIO35–38, and a cellular modem is detected by probing it.
 
 | Board | KiCad sources | Highlights |
 |---|---|---|
-| **MDB ESP32-S3-WROOM-1U** | [`kicad/mdb_slave_esp32s3-wroom-1u/`](kicad/mdb_slave_esp32s3-wroom-1u/) | 4-layer board (rev 1.4.1), 149.8 × 38.5 mm, WROOM-1U module with external antenna, WiFi. Relays, inputs, 1-Wire, I2C, NTC, buzzer. Fabrication gerbers and [interactive BOM](kicad/mdb_slave_esp32s3-wroom-1u/bom/ibom.html) included. |
+| **MDB ESP32-S3-WROOM-1U** | [`kicad/mdb_slave_esp32s3-wroom-1u/`](kicad/mdb_slave_esp32s3-wroom-1u/) | 4-layer board (rev 1.5), 149.8 × 38.5 mm, WROOM-1U module with external antenna, WiFi. Relays, inputs, 1-Wire, I2C, NTC, buzzer. Fabrication gerbers and [interactive BOM](kicad/mdb_slave_esp32s3-wroom-1u/bom/ibom.html) included. |
 | **MDB ESP32-S3** | [`kicad/mdb-slave-esp32s3/`](kicad/mdb-slave-esp32s3/) | Compact ESP32-S3 board, WiFi, MDB + DEX + pulse I/O, 2×11 extension header (J4) for add-on modules |
 | **MDB ESP32-S3 + SIM7080G** | [`kicad/mdb-slave-esp32s3-sim7080g/`](kicad/mdb-slave-esp32s3-sim7080g/) | Adds an onboard SIM7080G modem (GPS / LTE-M / NB-IoT) — see its README for pin mapping and firmware status |
 

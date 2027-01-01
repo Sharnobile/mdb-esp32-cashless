@@ -50,6 +50,7 @@
 #include "esp_http_client.h"
 #include "esp_crt_bundle.h"
 #include "modem_https.h"
+#include "board_rev.h"
 #include "esp_https_ota.h"
 #include "esp_ota_ops.h"
 #include "esp_app_desc.h"
@@ -121,6 +122,13 @@
  * instead of relying on whoever flashes it picking the right binary. */
 #define PIN_BOARD_ID            GPIO_NUM_3
 
+/* PCB revision straps, WROOM-1U only: open or tied to GND on the PCB, see
+ * board_rev.h. Never drive these pins: a strapped one is a dead short to GND. */
+#define PIN_BOARD_REV_0         GPIO_NUM_38
+#define PIN_BOARD_REV_1         GPIO_NUM_37
+#define PIN_BOARD_REV_2         GPIO_NUM_36
+#define PIN_BOARD_REV_3         GPIO_NUM_35
+
 /* LTE add-on module (SIM7080G) on the WROOM-1U's J2 socket — see
  * kicad/lte-addon-sim7080g. J2 pin 1..4 = GPIO42..39. The module pulls
  * DETECT up to 3V3 (10k); without it the internal pull-down reads LOW. */
@@ -173,6 +181,12 @@ static bool sntp_started = false;
 // peripheral (relay, 1-Wire, custom inputs) — those GPIOs are unused/
 // floating on the original board, so there's no hardware there to drive.
 static bool g_board_is_wroom_1u = false;
+
+// PCB revision of a WROOM-1U board, set once at boot by
+// detect_board_revision(). Meaningless on the original board.
+static const board_rev_t *s_board_rev = &BOARD_REVS[0];
+static uint8_t s_board_rev_code = 0;
+static bool s_board_rev_known = true;
 static bool ota_in_progress = false;
 
 /* Single-flight guard so concurrent /api/v1/claim submits + boot-time
@@ -2478,6 +2492,13 @@ static void publish_mdb_diag(void) {
         n += snprintf(msg + n, msg_size - n, ",\"board\":\"%s\"",
                       g_board_is_wroom_1u ? "wroom-1u" : "original");
     }
+    /* PCB revision ("1.5"), or the raw strap code ("code-3") of a board newer
+     * than this firmware. */
+    if (g_board_is_wroom_1u && n > 0 && n < (int) msg_size) {
+        n += s_board_rev_known
+            ? snprintf(msg + n, msg_size - n, ",\"hw_rev\":\"%s\"", s_board_rev->name)
+            : snprintf(msg + n, msg_size - n, ",\"hw_rev\":\"code-%u\"", s_board_rev_code);
+    }
 
     /* Latest temperatures (onboard NTC + DS18B20 probes), so the frontend
      * can show the sensors an operator picked on the Machines panel. */
@@ -3699,6 +3720,30 @@ static bool detect_board_variant(void) {
     return is_wroom_1u;
 }
 
+// WROOM-1U only: reads the PCB revision straps into s_board_rev.
+static void detect_board_revision(void) {
+    gpio_config_t cfg = {
+        .pin_bit_mask = (1ULL << PIN_BOARD_REV_0) | (1ULL << PIN_BOARD_REV_1) |
+                        (1ULL << PIN_BOARD_REV_2) | (1ULL << PIN_BOARD_REV_3),
+        .mode         = GPIO_MODE_INPUT,
+        .pull_up_en   = GPIO_PULLUP_ENABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type    = GPIO_INTR_DISABLE,
+    };
+    gpio_config(&cfg);
+    vTaskDelay(2); // more than one full tick: let the internal pull-ups settle
+
+    s_board_rev_code = board_rev_code(gpio_get_level(PIN_BOARD_REV_0), gpio_get_level(PIN_BOARD_REV_1),
+                                      gpio_get_level(PIN_BOARD_REV_2), gpio_get_level(PIN_BOARD_REV_3));
+    s_board_rev = board_rev_lookup(s_board_rev_code, &s_board_rev_known);
+    if (s_board_rev_known) {
+        ESP_LOGI(TAG, "PCB revision: %s (strap code %u)", s_board_rev->name, s_board_rev_code);
+    } else {
+        ESP_LOGW(TAG, "PCB revision: unknown strap code %u, treated as rev %s — update the firmware",
+                 s_board_rev_code, s_board_rev->name);
+    }
+}
+
 // WROOM-1U only: true when the LTE add-on module sits on J2 (its 10k pulls
 // GPIO42 above the internal pull-down). See PIN_LTE_ADDON_DETECT above.
 static bool detect_lte_addon(void) {
@@ -3723,19 +3768,20 @@ static bool detect_lte_addon(void) {
 // drive unconditionally on this board but must never be touched on the
 // original board (no relay hardware there to receive the signal).
 //
-// Drive is active-LOW on the WROOM-1U board (TLP785 opto pull-up/pull-down
-// arrangement, see kicad/mdb_slave_esp32s3-wroom-1u/README.md): GPIO high =
-// relay de-energised, GPIO low = relay energised — confirmed on hardware.
-// The pins float between reset and this call, which energises the relays for
-// that short window; that is a hardware property firmware cannot remove.
-#define RELAY_LEVEL_OFF 1
-#define RELAY_LEVEL_ON  0
+// The drive polarity depends on the PCB revision (board_rev.h):
+//  - up to rev 1.4.1: active-LOW (GPIO high = relay de-energised, confirmed on
+//    hardware). The pins float between reset and relay_init(), which energises
+//    the relays for that short window; firmware cannot remove that.
+//  - rev 1.5 on: active-HIGH, a floating pin leaves the relay off.
+static int relay_level(bool on) {
+    return on == s_board_rev->relay_active_high ? 1 : 0;
+}
 
 static void relay_init(void) {
     // Latch the OFF level before switching the pins to output, so they go
     // straight from floating to OFF without a glitch to ON.
-    gpio_set_level(PIN_RELAY_1, RELAY_LEVEL_OFF);
-    gpio_set_level(PIN_RELAY_2, RELAY_LEVEL_OFF);
+    gpio_set_level(PIN_RELAY_1, relay_level(false));
+    gpio_set_level(PIN_RELAY_2, relay_level(false));
     gpio_config_t relay_cfg = {
         .pin_bit_mask = (1ULL << PIN_RELAY_1) | (1ULL << PIN_RELAY_2),
         .mode         = GPIO_MODE_OUTPUT,
@@ -3744,8 +3790,8 @@ static void relay_init(void) {
         .intr_type    = GPIO_INTR_DISABLE,
     };
     gpio_config(&relay_cfg);
-    gpio_set_level(PIN_RELAY_1, RELAY_LEVEL_OFF);
-    gpio_set_level(PIN_RELAY_2, RELAY_LEVEL_OFF);
+    gpio_set_level(PIN_RELAY_1, relay_level(false));
+    gpio_set_level(PIN_RELAY_2, relay_level(false));
     ESP_LOGI(TAG, "Relay outputs initialised (both OFF)");
 }
 
@@ -3756,7 +3802,7 @@ static volatile bool s_relay_on[2] = { false, false };
 
 static void set_relay(uint8_t relay_num, bool on) {
     gpio_num_t pin = (relay_num == 1) ? PIN_RELAY_1 : PIN_RELAY_2;
-    gpio_set_level(pin, on ? RELAY_LEVEL_ON : RELAY_LEVEL_OFF);
+    gpio_set_level(pin, relay_level(on));
     s_relay_on[relay_num == 1 ? 0 : 1] = on;
     ESP_LOGW(TAG, "Relay %u set to %s", relay_num, on ? "ON" : "OFF");
     debug_log_append(DEBUG_LOG_RELAY, relay_num, on ? 1 : 0, 0);
@@ -4349,6 +4395,7 @@ void app_main(void) {
 
     bool board_is_wroom_1u = detect_board_variant();
     g_board_is_wroom_1u = board_is_wroom_1u;
+    if (board_is_wroom_1u) detect_board_revision();
 
 
     /* Silence the chatty IDF subsystems that drown out our own logs.

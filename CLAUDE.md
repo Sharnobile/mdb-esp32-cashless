@@ -108,6 +108,12 @@ the test ends. `0x33`/`0x34` switch relay 1/2, `0x37` beeps the buzzer; all go t
 (`io-state.ts`) overwrites `embeddeds.io_state`, which the page follows through realtime. 1-Wire scans are serialised
 by `s_onewire_mutex` (the 5-min sensor timer and the test task share the buses). Needs `topic write /+/+/io` in the ACL.
 
+**PCB revision (WROOM-1U, `board_rev.h`)**: read once at boot from four no-part straps, GPIO38/37/36/35 = bits 0-3, grounded = 1
+(0 = up to rev 1.4.1, 1 = rev 1.5, 2-15 free; an unknown code behaves like the newest known revision). Reported as `"hw_rev"` in
+`/mdb-log` (lands in `embeddeds.mdb_diagnostics.hw_rev`). A new revision = ground the pins on the PCB + one row in `BOARD_REVS`.
+It decides the relay polarity: active-HIGH from rev 1.5 on (relays off while the pins float at boot), active-LOW before — always go
+through `relay_level()`/`set_relay()`, and never drive GPIO35-38. Host test: `mdb-slave-esp32s3/test/board_rev/run.sh`.
+
 **Temperature sensors**: every `/mdb-log` payload carries the latest readings as
 `"temps":{"ntc":41.3,"ow":[{"id":"<ROM id>","b":1,"t":21.5}]}` (cache filled at boot, by the 5-min sensor timer and by
 I/O test scans; `ow` absent on the original board), merged into `embeddeds.mdb_diagnostics.temps` with no webhook change.
