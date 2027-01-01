@@ -18,7 +18,7 @@ Base reference: [lucienkerl/mdb-esp32-cashless](https://github.com/lucienkerl/md
 - PCB layout: routed, 4-layer board, 149.8 × 38.5 mm — schematic and PCB are in sync (all
   references renumbered and re-synced in rev1.4, including the previously-orphaned 1-Wire
   pull-up R4)
-- Revision: **1.5** (power input redesigned for the full MDB voltage range: U8, L1, C6, C8, C9, C20, C21, D6, D7, F2, R23, R24; C19 removed; relay transistors Q2/Q3 changed to SS8050; VBUS bleed resistor R30 added; relays now off while the ESP32 boots: R26–R29 rewired, revision strap on GPIO38; terminal and USB protection added: D8–D12, R31–R35, F3, F4, U9; relay contact copper widened). Passes the KiCad checks, **not yet built or tested on hardware**
+- Revision: **1.5** (power input redesigned for the full MDB voltage range: U8, L1, C6, C8, C9, C20, C21, D6, D7, F2, R23, R24; C19 removed; VBUS bleed resistor R30 added; relays now off while the ESP32 boots, revision strap on GPIO38; terminal and USB protection added: D8–D12, R31–R35, F3, F4, U9; relay outputs redesigned for 230 V mains: K2/K3, Q2/Q3, U11 boost, isolation slots, U3/U4/R15/R19/R27/R29 removed; second regulator footprint U10 as an alternative to U8). Passes the KiCad checks, **not yet built or tested on hardware**
 - Rev 1.4.1 boards (U8 = AP63201, 32 V maximum; C6 rated 10 V) must not be connected to a 34 V MDB supply
 - Gerbers in `gerber_to_order/` (JLCPCB, PCBWay) reflect the current board
 - Orderable as a [PCBWay shared project](https://www.pcbway.com/project/shareproject/MDB_Slave_ESP32_S3_WROOM_1U_4_layer_cashless_telemetry_board_for_vending_mac_cb2e3ef8.html)
@@ -43,8 +43,9 @@ ESP32-S3-WROOM-1U-N16R2, with EN/BOOT reset circuit (buttons B1/B2, pull-ups R1/
 - Supply range: designed for the MDB supply, 20 V minimum, 34 V nominal, 42.5 V maximum, 45 V exceptional peak. The net is called `+5V` in the schematic for historical reasons: it carries the MDB voltage (test pad H6, marked VIN)
 - F2: 60 V PTC resettable fuse (1812L050/60MR, 0.5 A hold) on the incoming MDB-side supply
 - D7: SMAJ45A TVS diode after F2, for short transients (it does not protect against a sustained overvoltage)
-- U8: LMR51625XFDDCR synchronous buck converter (4.3–60 V input, 2.5 A, 400 kHz), output 3.3 V set by R23 (31.6 kΩ, top) / R24 (10 kΩ, bottom). Same pinout and footprint as the AP63201WU-7 of rev 1.4.1, which is limited to 32 V. LMR51625XDDCR (PFM at light load) is a drop-in alternative; the 1.1 MHz "Y" versions are not suitable above about 40 V (minimum on-time)
+- U8: LMR51625XFDDCR synchronous buck converter (4.3–60 V input, 2.5 A, 400 kHz), output 3.3 V set by R23 (31.6 kΩ, top) / R24 (10 kΩ, bottom). Same pinout and footprint as the AP63201WU-7 of rev 1.4.1, which is limited to 32 V. Drop-in alternatives: LMR51625XDDCR, LMR51635XFDDCR, LMR51635XDDCR (same pins, same parts around them); the 1.1 MHz "Y" versions are not suitable above about 40 V (minimum on-time)
 - C6/C20 (2×2.2 µF 100 V) and C21 (100 nF 100 V) input, C7 (100 nF bootstrap), C8/C9 (2×47 µF 10 V) output, L1 (10 µH, 3.5 A saturation, FXL0530)
+- **U10: alternative to U8, never fit both.** LMR38020SDDAR (4.2–80 V, 2 A, a different and more common chip) has its own footprint and parts: L3, C22–C25, R36 (68 kΩ, 400 kHz), R37/R38 (30 kΩ/13 kΩ, 3.3 V). By default these are marked DNP. To use it, fit the U10 group and leave out U8, C7, L1, R23 and R24; C6, C8, C9, C20 and C21 stay
 - Switching loop (U8–L1–output) kept as compact as possible — primary EMI concern
 
 **USB-C — USBC1**
@@ -54,13 +55,23 @@ USB 2.0 receptacle for programming/debug, with D6 Schottky diode (60 V, it block
 2×3 connector. Galvanically isolated via U5/U6 (TLP785 optocouplers, DIP-4) on TX (GPIO4) and RX (GPIO5), with D2/D3 and associated pull-up/series resistors. F1 is the PTC resettable fuse on the incoming MDB-side supply.
 
 **Relay outputs — P8, P9** *(added rev1.3)*
-Two SPDT relays (K2, K3 — SRD-03VDC-SL-C, 3V coil on the +3V3 rail), each output exposed as a 3-pin COM/NO/NC screw terminal. Each coil is driven low-side by an SS8050 transistor (Q2/Q3, gain 200–350 at 100 mA; the MMBT3904 of rev 1.4.1 is only guaranteed for about 70 mA with this base drive, the coil needs about 120 mA) with a 1N4148WS flyback diode (D3/D5), itself switched through a TLP785 optocoupler (U3/U4, SMD-4) for GPIO isolation:
-- P8: Relay #1 — K2 / Q2 / U3, driven from GPIO1
-- P9: Relay #2 — K3 / Q3 / U4, driven from GPIO2
+Two SPDT relays (K2, K3 — Omron G5Q-14-EU DC5, 5 V coil), each output exposed as a 3-pin NC/COM/NO screw terminal. The coils run from about 4.7 V made from +3V3 by U11 (MT3608 boost, L4, D13, C27/C28, R39/R40). Each coil is driven low-side by an AO3400A MOSFET (Q2/Q3) with a 1N4148WS flyback diode (D3/D5). The relay itself is the isolation barrier, so there is no optocoupler any more:
+- P8: Relay #1 — K2 / Q2, driven from GPIO1
+- P9: Relay #2 — K3 / Q3, driven from GPIO2
 
-⚠️ Contact current (rev 1.5): each contact net is a copper area at least 3.5 mm wide on both outer layers, calculated (IPC-2221, 35 µm copper) for about 10 A at 10 °C rise. Plan for 8 A at most, and less if the relay datasheet asks for it with your kind of load; this has not been measured. On rev 1.4.1 the contacts are single 2 mm tracks, good for about 4–5 A. The contacts are only about 2.1 mm away from GND copper on every revision: use them for low-voltage loads, do not connect 230 V mains.
+Contact rating (rev 1.5, resistive load, 250 V AC maximum): **NO 10 A, NC 3 A** (relay datasheet). Same-pin alternatives: G5Q-1-EU DC5 (not sealed) and G5Q-14 DC5 (standard series, lower approved endurance at 10 A).
 
-Drive logic (rev 1.5 on): GPIO high = relay energized; GPIO low **or floating** (power-up, reset, boot) = relay off. The optocoupler switches 3.3 V to the transistor base through R27/R29 (1 kΩ), R26/R28 (10 kΩ) pull the base side down.
+Isolation (rev 1.5): at least 8.0 mm between mains copper and every low-voltage copper on all four layers, measured on the board file, plus a 1 mm slot under each relay; 3.3 mm between the two relays. The relay is specified for 4 kV coil to contacts, reinforced insulation at 250 V. The contact copper is on all four layers, calculated (IPC-2221) for 10 A at about 20 °C rise at its narrowest point.
+
+⚠️ **Mains safety.** The distances and currents above are calculated, the board is not certified and has not been tested. Before connecting 230 V:
+- have the wiring done and checked by someone qualified, with the power off
+- protect each circuit with its own fuse or breaker, 10 A at most (3 A for NC). F2 does not protect the relay contacts
+- do not use one relay for mains and the other for low voltage: between them there is only basic insulation distance
+- motors, compressors and transformers draw several times their nominal current at start: use an external contactor for those, and a snubber or varistor on inductive loads
+- the terminals, the relay pins under the board and the solder side are live: closed enclosure only, protective earth wired outside the board. The 3D-printed case of this repository has vents above the relays and was not designed for mains
+- **never connect 230 V to a board up to rev 1.4.1** (contacts only 2.1 mm from GND, relay without reinforced insulation; about 4–5 A, low voltage only)
+
+Drive logic (rev 1.5 on): GPIO high = relay energized; GPIO low **or floating** (power-up, reset, boot) = relay off, held by R26/R28 (10 kΩ).
 
 ⚠️ Up to rev 1.4.1 the logic was inverted (GPIO low or floating = energized), so those relays pull in briefly at every boot. The firmware tells the two apart at boot by the revision straps (below). A 1.5 board needs a firmware that knows them: an older one keeps both relays energized.
 
