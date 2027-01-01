@@ -61,12 +61,13 @@ Two SPDT relays (K2, K3 — Omron G5Q-14-EU DC5, 5 V coil), each output exposed 
 
 Contact rating (rev 1.5, resistive load, 250 V AC maximum): **NO 10 A, NC 3 A** (relay datasheet). Same-pin alternatives: G5Q-1-EU DC5 (not sealed) and G5Q-14 DC5 (standard series, lower approved endurance at 10 A).
 
-Isolation (rev 1.5): at least 8.0 mm between mains copper and every low-voltage copper on all four layers, measured on the board file, plus a 1 mm slot under each relay; 3.3 mm between the two relays. The relay is specified for 4 kV coil to contacts, reinforced insulation at 250 V. The contact copper is on all four layers, calculated (IPC-2221) for 10 A at about 20 °C rise at its narrowest point.
+Isolation (rev 1.5): at least 8.0 mm between mains copper and every low-voltage copper on all four layers, measured on the board file, plus a 1 mm slot under each relay; between the two relays: 4.6 mm through air, and a 1.2 mm slot that makes the path along the surface at least 5.5 mm. The relay is specified for 4 kV coil to contacts, reinforced insulation at 250 V. The contact copper is on all four layers, calculated (IPC-2221) for 10 A at about 20 °C rise at its narrowest point.
 
 ⚠️ **Mains safety.** The distances and currents above are calculated, the board is not certified and has not been tested. Before connecting 230 V:
 - have the wiring done and checked by someone qualified, with the power off
 - protect each circuit with its own fuse or breaker, 10 A at most (3 A for NC). F2 does not protect the relay contacts
-- do not use one relay for mains and the other for low voltage: between them there is only basic insulation distance
+- one relay on mains and the other on 24 V is possible: the distances between them are chosen for reinforced insulation at 250 V (overvoltage category II, pollution degree 2). Keep the two cables apart up to the terminals, mains wires double insulated, no loose strand, and never mix mains and low voltage on the same relay
+- direct current: 5 A maximum at 30 V DC on NO (3 A on NC), with a flyback diode on a motor or coil
 - motors, compressors and transformers draw several times their nominal current at start: use an external contactor for those, and a snubber or varistor on inductive loads
 - the terminals, the relay pins under the board and the solder side are live: closed enclosure only, protective earth wired outside the board. The 3D-printed case of this repository has vents above the relays and was not designed for mains
 - **never connect 230 V to a board up to rev 1.4.1** (contacts only 2.1 mm from GND, relay without reinforced insulation; about 4–5 A, low voltage only)
